@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Han's Toy R Us — Where Every Day is a Play Day!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #FF3B3F;
+      --orange: #FF7B1C;
+      --yellow: #FFD600;
+      --green:  #2ECC40;
+      --teal:   #00BCD4;
+      --blue:   #1E88E5;
+      --purple: #AB47BC;
+      --pink:   #FF4081;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+      background: #fffef5;
+      overflow-x: hidden;
+    }
+
+    /* ─── PARTICLES ─── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      user-select: none;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      from { transform: translateY(110vh) rotate(0deg); opacity: 0.6; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.3; }
+      to   { transform: translateY(-120px) rotate(540deg); opacity: 0; }
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      background: #fff;
+      border-bottom: 5px solid transparent;
+      border-image: linear-gradient(90deg,
+        var(--red), var(--orange), var(--yellow),
+        var(--green), var(--teal), var(--blue), var(--purple)) 1;
+      padding: 10px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-spin {
+      font-size: 2rem;
+      animation: spin 5s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .nav-logo-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.55rem;
+      background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+    .nav-r-flip {
+      display: inline-block;
+      transform: scaleX(-1);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-weight: 700;
+      color: #333;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--red); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--red), var(--orange)) !important;
+      color: #fff !important;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 0 #b52426;
+      transition: transform 0.15s, box-shadow 0.15s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 0 #b52426 !important;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 130px 40px 80px;
+      overflow: hidden;
+      background: #fffef5;
+    }
+    .hero-stripes {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 214, 0, 0.12) 0px, rgba(255, 214, 0, 0.12) 24px,
+        transparent 24px, transparent 48px
+      );
+      pointer-events: none;
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-blob-1 { width: 500px; height: 500px; background: var(--red);    top: -100px; left: -120px; }
+    .hero-blob-2 { width: 400px; height: 400px; background: var(--blue);   bottom: -80px; right: -100px; }
+    .hero-blob-3 { width: 300px; height: 300px; background: var(--yellow); top: 30%; left: 55%; }
+
+    .float-toy {
+      position: absolute;
+      font-size: 2.8rem;
+      animation: floaty 4s ease-in-out infinite;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0)   rotate(-5deg); }
+      50%       { transform: translateY(-22px) rotate(5deg); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #333;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 6px 22px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      transform: rotate(-2deg);
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.12);
+      animation: wobble 2.5s ease-in-out infinite;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-2deg); }
+      50%       { transform: rotate(2deg); }
+    }
+    .hero-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(3.6rem, 10vw, 7rem);
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+    .hero-title .t1 { color: var(--red);  display: block; }
+    .hero-title .t2 { color: var(--blue); display: block; }
+    .hero-title .t3 {
+      display: block;
+      background: linear-gradient(130deg, var(--orange), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.2rem;
+      color: #555;
+      font-weight: 600;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto 38px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .btn-fire {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.25rem;
+      text-decoration: none;
+      box-shadow: 0 6px 0 #b52426;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-fire:hover  { transform: translateY(-3px); box-shadow: 0 9px 0 #b52426; }
+    .btn-fire:active { transform: translateY(3px);  box-shadow: 0 3px 0 #b52426; }
+    .btn-sky {
+      background: #fff;
+      color: var(--blue);
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.25rem;
+      text-decoration: none;
+      border: 3px solid var(--blue);
+      box-shadow: 0 6px 0 #1256a0;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-sky:hover  { transform: translateY(-3px); box-shadow: 0 9px 0 #1256a0; }
+    .btn-sky:active { transform: translateY(3px);  box-shadow: 0 3px 0 #1256a0; }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.4rem;
+      display: block;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      background: var(--red);
+      border-top: 4px solid #b52426;
+      border-bottom: 4px solid #b52426;
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      color: #fff;
+      padding: 0 24px;
+      display: inline-block;
+    }
+    .marquee-dot {
+      color: var(--yellow);
+      padding: 0 6px;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    .sec-tag {
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      color: #1a1a1a;
+    }
+    .sec-head { text-align: center; margin-bottom: 56px; }
+
+    /* ─── FEATURES ─── */
+    .features {
+      padding: 100px 40px;
+      background: #fff;
+      position: relative;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feat-card {
+      border-radius: 22px;
+      padding: 38px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .feat-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.13);
+      pointer-events: none;
+    }
+    .feat-card:hover { transform: translateY(-8px) rotate(1deg); }
+    .feat-card:nth-child(1) { background: linear-gradient(140deg, #FF3B3F, #FF7B1C); color: #fff; }
+    .feat-card:nth-child(2) { background: linear-gradient(140deg, #FFD600, #FF7B1C); color: #222; }
+    .feat-card:nth-child(3) { background: linear-gradient(140deg, #2ECC40, #00BCD4); color: #fff; }
+    .feat-card:nth-child(4) { background: linear-gradient(140deg, #1E88E5, #AB47BC); color: #fff; }
+    .feat-icon { font-size: 3.2rem; display: block; margin-bottom: 18px; }
+    .feat-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .feat-desc { font-size: 0.93rem; line-height: 1.65; opacity: 0.9; font-weight: 600; }
+
+    /* ─── PRODUCTS ─── */
+    .products {
+      padding: 100px 40px;
+      background: #fffef5;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .prod-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .prod-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+    }
+    .prod-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+    .prod-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .prod-info { padding: 20px; }
+    .prod-cat {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+    .prod-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.35rem;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+    }
+    .prod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prod-price {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.45rem;
+    }
+    .prod-btn {
+      border: none;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .prod-btn:hover { transform: scale(1.07); filter: brightness(1.1); }
+
+    /* ─── RAINBOW CTA BAND ─── */
+    .rainbow-band {
+      padding: 80px 40px;
+      background: linear-gradient(125deg,
+        var(--red) 0%, var(--orange) 18%, var(--yellow) 36%,
+        var(--green) 54%, var(--teal) 70%, var(--blue) 84%, var(--purple) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .rainbow-band::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 10px,
+        transparent 10px, transparent 20px
+      );
+    }
+    .rainbow-band h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: #fff;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.12);
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .rainbow-band p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--red);
+      padding: 15px 48px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.25rem;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.15);
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 rgba(0,0,0,0.1), 0 14px 36px rgba(0,0,0,0.2);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      padding: 100px 40px;
+      background: #fff;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      border-radius: 22px;
+      padding: 32px;
+    }
+    .testi-card:nth-child(1) { background: #FFF8E1; border: 3px solid #FFD600; }
+    .testi-card:nth-child(2) { background: #E8F5E9; border: 3px solid var(--green); }
+    .testi-card:nth-child(3) { background: #E3F2FD; border: 3px solid var(--blue); }
+    .testi-quote {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+    }
+    .testi-card:nth-child(1) .testi-quote { color: var(--orange); }
+    .testi-card:nth-child(2) .testi-quote { color: var(--green); }
+    .testi-card:nth-child(3) .testi-quote { color: var(--blue); }
+    .testi-stars { color: var(--yellow); font-size: 1rem; margin-bottom: 10px; display: block; }
+    .testi-text {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: #444;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .testi-name { font-family: 'Fredoka One', cursive; font-size: 1rem; color: #1a1a1a; }
+    .testi-sub  { font-size: 0.8rem; color: #888; }
+
+    /* ─── CATEGORIES STRIP ─── */
+    .categories {
+      padding: 70px 40px;
+      background: #fffef5;
+    }
+    .cats-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    }
+    .cat-pill:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(0,0,0,0.1); }
+    .cat-pill:nth-child(1)  { background: #FFE0E0; color: var(--red);    }
+    .cat-pill:nth-child(2)  { background: #FFF0D0; color: var(--orange); }
+    .cat-pill:nth-child(3)  { background: #FFFAD0; color: #9a8000;      }
+    .cat-pill:nth-child(4)  { background: #E0FFE5; color: #1a7a22;      }
+    .cat-pill:nth-child(5)  { background: #E0F4FF; color: var(--blue);  }
+    .cat-pill:nth-child(6)  { background: #F3E0FF; color: var(--purple);}
+    .cat-pill:nth-child(7)  { background: #FFE0F0; color: var(--pink);  }
+    .cat-emoji { font-size: 1.3rem; }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      padding: 90px 40px;
+      background: #fff;
+    }
+    .news-box {
+      background: linear-gradient(135deg, #fffef5, #fff8e1);
+      border-radius: 32px;
+      padding: 60px 44px;
+      max-width: 620px;
+      margin: 0 auto;
+      border: 4px solid var(--yellow);
+      box-shadow: 0 10px 50px rgba(255, 214, 0, 0.15);
+      text-align: center;
+      position: relative;
+    }
+    .news-sticker {
+      position: absolute;
+      top: -36px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 3.6rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(-10px); }
+    }
+    .news-box h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .news-box p { color: #666; font-weight: 600; margin-bottom: 28px; }
+    .news-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+    .news-input {
+      flex: 1;
+      padding: 13px 20px;
+      border: 3px solid #e0e0e0;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .news-input:focus { border-color: var(--yellow); }
+    .news-btn {
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+      transition: transform 0.15s;
+      white-space: nowrap;
+    }
+    .news-btn:hover { transform: translateY(-2px); }
+
+    /* ─── RAINBOW DIVIDER ─── */
+    .rbow-line {
+      height: 6px;
+      background: linear-gradient(90deg,
+        var(--red), var(--orange), var(--yellow),
+        var(--green), var(--teal), var(--blue), var(--purple));
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #12121e;
+      color: #fff;
+      padding: 60px 48px 32px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+    .foot-brand-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .foot-brand-desc { color: #888; line-height: 1.7; font-size: 0.9rem; margin-bottom: 20px; }
+    .foot-socials { display: flex; gap: 10px; }
+    .foot-soc {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .foot-soc:hover { transform: scale(1.15); }
+    .foot-col h4 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      color: var(--yellow);
+      margin-bottom: 14px;
+    }
+    .foot-col ul { list-style: none; }
+    .foot-col ul li { margin-bottom: 8px; }
+    .foot-col ul a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .foot-col ul a:hover { color: #fff; }
+    .foot-bottom {
+      text-align: center;
+      color: #555;
+      font-size: 0.82rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid #252535;
+    }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      nav { padding: 10px 20px; }
+      .hero { padding: 120px 20px 60px; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .news-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background particles -->
+<div id="particles"></div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-spin">🎡</span>
+    <span class="nav-logo-text">Han's Toy <span class="nav-r-flip">R</span> Us</span>
+  </a>
+  <ul>
+    <li><a href="#features">About</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter" class="nav-cta">Visit Us! 🎉</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+
+  <!-- Floating toy decorations -->
+  <div class="float-toy" style="top:14%;left:7%;animation-delay:0s">🦕</div>
+  <div class="float-toy" style="top:18%;right:9%;animation-delay:0.7s">🚀</div>
+  <div class="float-toy" style="bottom:28%;left:10%;animation-delay:1.4s">🎨</div>
+  <div class="float-toy" style="bottom:25%;right:7%;animation-delay:0.3s">🧸</div>
+  <div class="float-toy" style="top:58%;left:4%;animation-delay:2s;font-size:2rem">⭐</div>
+  <div class="float-toy" style="top:52%;right:5%;animation-delay:1.1s;font-size:2rem">🌟</div>
+  <div class="float-toy" style="top:35%;left:3%;animation-delay:0.9s;font-size:2.2rem">🎪</div>
+  <div class="float-toy" style="top:40%;right:3%;animation-delay:1.7s;font-size:2.2rem">🎯</div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">🌈 The #1 Kids' Toy Store in Town!</div>
+
+    <h1 class="hero-title">
+      <span class="t1">Where Every</span>
+      <span class="t2">Day Is A</span>
+      <span class="t3">Play Day!</span>
+    </h1>
+
+    <p class="hero-sub">
+      Thousands of magical toys that spark imagination,
+      bring families together, and make childhood extraordinary.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#products" class="btn-fire">🛍 Shop Now!</a>
+      <a href="#features" class="btn-sky">Learn More</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" style="color:var(--red)">5,000+</span>
+        <span class="stat-lbl">Toys &amp; Games</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" style="color:var(--green)">50K+</span>
+        <span class="stat-lbl">Happy Kids</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" style="color:var(--blue)">20+</span>
+        <span class="stat-lbl">Years of Joy</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" style="color:var(--purple)">4.9★</span>
+        <span class="stat-lbl">Parent Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">🎈 New Arrivals Every Week</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🚀 Free Shipping Over $50</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🧸 Safe for All Ages</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎨 Educational Toys</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🦕 Outdoor Adventure</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🌈 Rainbow of Fun</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎉 Birthday Specials</span><span class="marquee-dot">•</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">🎈 New Arrivals Every Week</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🚀 Free Shipping Over $50</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🧸 Safe for All Ages</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎨 Educational Toys</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🦕 Outdoor Adventure</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🌈 Rainbow of Fun</span><span class="marquee-dot">•</span>
+    <span class="marquee-item">🎉 Birthday Specials</span><span class="marquee-dot">•</span>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="sec-head">
+    <div class="sec-tag" style="background:#FFF3E0;color:var(--orange)">✨ Why Han's?</div>
+    <h2 class="sec-title">The Most <span style="color:var(--red)">Magical</span><br>Store in the Galaxy!</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <span class="feat-icon">🔒</span>
+      <div class="feat-title">100% Safe</div>
+      <p class="feat-desc">Every single toy is tested and certified safe. Play with total peace of mind — happiness guaranteed.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🧠</span>
+      <div class="feat-title">Learn &amp; Play</div>
+      <p class="feat-desc">Educational toys disguised as the greatest adventures. Kids don't notice they're learning — they're too busy having fun!</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🎁</span>
+      <div class="feat-title">Gift Magic</div>
+      <p class="feat-desc">Free expert gift-wrapping and a personal shopping team to help you find the perfect present, every time.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">💝</span>
+      <div class="feat-title">Family First</div>
+      <p class="feat-desc">We believe in toys that bring families together for memories that outlast any battery-powered gadget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP BY CATEGORY ===== -->
+<section class="categories">
+  <div class="sec-head">
+    <div class="sec-tag" style="background:#E8F5E9;color:var(--green)">🗺 Explore</div>
+    <h2 class="sec-title">Find Your <span style="color:var(--green)">Perfect Toy!</span></h2>
+  </div>
+  <div class="cats-row">
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🏗</span> Building</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🎨</span> Arts &amp; Crafts</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🚀</span> Science &amp; STEM</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">⚽</span> Outdoor Play</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🧸</span> Plush &amp; Soft</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🎮</span> Games &amp; Puzzles</a>
+    <a href="#" class="cat-pill reveal"><span class="cat-emoji">🩰</span> Dress-Up</a>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products" id="products">
+  <div class="sec-head">
+    <div class="sec-tag" style="background:#E3F2FD;color:var(--blue)">🛍 Hot Picks</div>
+    <h2 class="sec-title">This Week's <span style="color:var(--blue)">Favorites!</span></h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="prod-card reveal">
+      <div class="prod-badge">🔥 Best Seller</div>
+      <img class="prod-img" src="https://picsum.photos/seed/colorblocks/400/280" alt="Rainbow Block City">
+      <div class="prod-info">
+        <div class="prod-cat" style="color:var(--orange)">Building &amp; STEM</div>
+        <div class="prod-name">Rainbow Block City</div>
+        <div class="prod-row">
+          <span class="prod-price" style="color:var(--red)">$34.99</span>
+          <button class="prod-btn" style="background:var(--red)">Add to Cart 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal">
+      <div class="prod-badge" style="background:var(--green)">🌟 New!</div>
+      <img class="prod-img" src="https://picsum.photos/seed/paintbrush/400/280" alt="Mega Art Studio">
+      <div class="prod-info">
+        <div class="prod-cat" style="color:var(--green)">Arts &amp; Crafts</div>
+        <div class="prod-name">Mega Art Studio</div>
+        <div class="prod-row">
+          <span class="prod-price" style="color:var(--green)">$29.99</span>
+          <button class="prod-btn" style="background:var(--green)">Add to Cart 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal">
+      <div class="prod-badge" style="background:var(--purple)">💝 Gift Pick</div>
+      <img class="prod-img" src="https://picsum.photos/seed/softplush/400/280" alt="Fluffy Friends">
+      <div class="prod-info">
+        <div class="prod-cat" style="color:var(--purple)">Plush &amp; Comfort</div>
+        <div class="prod-name">Fluffy Friends Set</div>
+        <div class="prod-row">
+          <span class="prod-price" style="color:var(--purple)">$24.99</span>
+          <button class="prod-btn" style="background:var(--purple)">Add to Cart 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal">
+      <div class="prod-badge" style="background:var(--teal)">🚀 Staff Pick</div>
+      <img class="prod-img" src="https://picsum.photos/seed/telescope/400/280" alt="Galactic Explorer">
+      <div class="prod-info">
+        <div class="prod-cat" style="color:var(--teal)">Science &amp; STEM</div>
+        <div class="prod-name">Galactic Explorer Kit</div>
+        <div class="prod-row">
+          <span class="prod-price" style="color:var(--teal)">$44.99</span>
+          <button class="prod-btn" style="background:var(--teal)">Add to Cart 🛒</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== RAINBOW BAND ===== -->
+<div class="rainbow-band">
+  <h2>5,000+ Toys Waiting<br>to Be Discovered!</h2>
+  <p>In-store &amp; online — fresh arrivals every single week</p>
+  <a href="#" class="btn-white">🛒 Browse All Toys</a>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="sec-head">
+    <div class="sec-tag" style="background:#FCE4EC;color:var(--pink)">💌 Happy Families</div>
+    <h2 class="sec-title">Parents &amp; Kids <span style="color:var(--pink)">Love Us!</span></h2>
+  </div>
+  <div class="testi-grid">
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text">My kids absolutely LOVE coming here. It's a wonderland — their faces light up every single time we walk through those doors. We've been coming for five years!</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://picsum.photos/seed/mom1happy/100/100" alt="Sarah M.">
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-sub">Mom of 3 · 5 years customer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text">The staff helped me find the perfect birthday gift in minutes. My son hasn't put it down since! Best toy store I've ever been to — knowledgeable and so friendly.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://picsum.photos/seed/dad2smile/100/100" alt="James K.">
+        <div>
+          <div class="testi-name">James K.</div>
+          <div class="testi-sub">Dad of twins · Gift expert</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text">My granddaughter learned to love science because of a kit we found here. The educational selection is incredible. Han's is a true gem for our whole family!</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://picsum.photos/seed/grandparent3/100/100" alt="Linda T.">
+        <div>
+          <div class="testi-name">Linda T.</div>
+          <div class="testi-sub">Grandparent · Weekly visitor</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter" id="newsletter">
+  <div class="news-box">
+    <div class="news-sticker">🎉</div>
+    <h2>Join the Fun Club!</h2>
+    <p>Exclusive deals, new arrival alerts &amp; birthday surprises straight to your inbox.</p>
+    <form class="news-form" onsubmit="handleSubscribe(event)">
+      <input type="email" class="news-input" placeholder="your@email.com" required>
+      <button type="submit" class="news-btn">Join! 🎈</button>
+    </form>
+  </div>
+</section>
+
+<div class="rbow-line"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand-name">Han's Toy <span style="display:inline-block;transform:scaleX(-1)">R</span> Us</div>
+      <p class="foot-brand-desc">Where imaginations run wild and every child finds their spark. Family-owned and joy-powered since 2004.</p>
+      <div class="foot-socials">
+        <a class="foot-soc" href="#" style="background:#E1306C" title="Instagram">📸</a>
+        <a class="foot-soc" href="#" style="background:#1877F2" title="Facebook">📘</a>
+        <a class="foot-soc" href="#" style="background:#FF0000" title="YouTube">▶️</a>
+        <a class="foot-soc" href="#" style="background:#25D366" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">On Sale</a></li>
+        <li><a href="#">Gift Ideas</a></li>
+        <li><a href="#">Shop by Age</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Visit the Store</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Safety Info</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="rbow-line" style="margin-bottom:24px"></div>
+    © 2026 Han's Toy R Us — Spreading Joy Since 2004 🌈 &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms
+  </div>
+</footer>
+
+<script>
+  /* ── Floating background particles ── */
+  (function () {
+    const wrap = document.getElementById('particles');
+    const icons = ['⭐','✨','🌟','💫','🎈','🎀','🌈','❤️','💛','💚','💙','💜'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      const size = Math.random() * 18 + 10;
+      el.style.cssText = [
+        `font-size:${size}px`,
+        `left:${Math.random() * 100}%`,
+        `bottom:-60px`,
+        `animation-duration:${Math.random() * 14 + 10}s`,
+        `animation-delay:-${Math.random() * 18}s`,
+        `opacity:${Math.random() * 0.25 + 0.08}`,
+      ].join(';');
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      wrap.appendChild(el);
+    }
+  })();
+
+  /* ── Scroll reveal ── */
+  (function () {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) {
+          const delay = (e.target.dataset.delay || 0);
+          setTimeout(() => e.target.classList.add('visible'), delay);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.dataset.delay = (i % 4) * 100;
+      io.observe(el);
+    });
+  })();
+
+  /* ── Newsletter ── */
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const inp = e.target.querySelector('input');
+    btn.textContent = '✅ You\'re in!';
+    btn.style.background = 'var(--green)';
+    inp.value = '';
+    inp.placeholder = 'Thanks for joining!';
+  }
+
+  /* ── Add-to-cart button micro-interaction ── */
+  document.querySelectorAll('.prod-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const orig = this.textContent;
+      this.textContent = '✅ Added!';
+      this.style.background = 'var(--green)';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+      }, 1800);
+    });
+  });
+</script>
+
+</body>
+</html>

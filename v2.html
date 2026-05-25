@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Han's Toy R Us — Play Loud!</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --y:#FFE500;
+  --pk:#FF1466;
+  --bl:#0050FF;
+  --gn:#00CC44;
+  --or:#FF6B00;
+  --pu:#9400D3;
+  --bk:#111111;
+  --wh:#FFFFFF;
+  --sh:5px 5px 0 var(--bk);
+  --sh-lg:8px 8px 0 var(--bk);
+  --sh-xl:12px 12px 0 var(--bk);
+  --bd:3px solid var(--bk);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Arial Black','Arial',Helvetica,sans-serif;
+  background:var(--y);
+  color:var(--bk);
+  overflow-x:hidden;
+}
+
+/* ── RAINBOW BAR ── */
+.rainbow{
+  height:9px;
+  background:linear-gradient(to right,#FF1111 0%,#FF6B00 16.6%,#FFE500 33.2%,#00CC44 49.8%,#0050FF 66.4%,#9400D3 83%,#FF1466 100%);
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--bk);
+  padding:0 48px;
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:200;
+  border-bottom:4px solid var(--y);
+}
+
+.nav-logo{
+  font-size:24px;
+  font-weight:900;
+  color:var(--y);
+  text-transform:uppercase;
+  letter-spacing:-1px;
+  text-decoration:none;
+}
+.nav-logo em{color:var(--pk);font-style:normal}
+
+.nav-links{list-style:none;display:flex;gap:4px;align-items:center}
+.nav-links a{
+  color:var(--wh);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:8px 14px;
+  border:2px solid transparent;
+  transition:all .12s;
+}
+.nav-links a:hover{color:var(--y);border-color:rgba(255,228,0,.4)}
+.nav-cta-btn{
+  background:var(--pk) !important;
+  color:var(--wh) !important;
+  border:2px solid var(--pk) !important;
+  padding:9px 20px !important;
+  box-shadow:3px 3px 0 rgba(255,255,255,.25);
+}
+.nav-cta-btn:hover{background:var(--y) !important;color:var(--bk) !important;border-color:var(--y) !important}
+
+/* ── HERO ── */
+.hero{
+  min-height:91vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+  border-bottom:5px solid var(--bk);
+}
+
+/* polka-dot overlay */
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle,rgba(0,0,0,.08) 2px,transparent 2px);
+  background-size:32px 32px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 64px 80px 64px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--pk);
+  color:var(--wh);
+  padding:9px 22px;
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  border:var(--bd);
+  box-shadow:var(--sh);
+  width:fit-content;
+  margin-bottom:28px;
+  transform:rotate(-2.5deg);
+  animation:stamp-bounce 3.2s ease-in-out infinite;
+}
+@keyframes stamp-bounce{
+  0%,100%{transform:rotate(-2.5deg) translateY(0)}
+  50%{transform:rotate(-2.5deg) translateY(-9px)}
+}
+
+.hero h1{
+  font-size:clamp(58px,7.5vw,100px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:.92;
+  letter-spacing:-3px;
+  margin-bottom:28px;
+}
+.h1-w{color:var(--bk)}
+.h1-p{
+  color:var(--pk);
+  -webkit-text-stroke:3px var(--bk);
+  display:block;
+}
+.h1-b{color:var(--bl);display:block}
+
+.hero-desc{
+  font-family:Arial,Helvetica,sans-serif;
+  font-weight:400;
+  font-size:18px;
+  line-height:1.6;
+  color:#222;
+  max-width:420px;
+  margin-bottom:40px;
+}
+
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+
+.btn{
+  display:inline-block;
+  padding:17px 38px;
+  font-size:17px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  text-decoration:none;
+  border:var(--bd);
+  cursor:pointer;
+  transition:transform .1s,box-shadow .1s;
+  box-shadow:var(--sh);
+  white-space:nowrap;
+}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-xl)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--bk)}
+.btn-blue{background:var(--bl);color:var(--wh)}
+.btn-outline{background:transparent;color:var(--bk)}
+.btn-outline:hover{background:var(--bk);color:var(--y)}
+.btn-pink{background:var(--pk);color:var(--wh)}
+.btn-yellow{background:var(--y);color:var(--bk)}
+.btn-green{background:var(--gn);color:var(--wh)}
+.btn-big{padding:22px 60px;font-size:22px;letter-spacing:2px;box-shadow:var(--sh-xl)}
+.btn-big:hover{box-shadow:16px 16px 0 var(--bk)}
+
+.hero-right{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--pk);
+  border-left:5px solid var(--bk);
+  overflow:hidden;
+}
+
+/* spinning starburst */
+.star-bg{
+  position:absolute;
+  width:380px;
+  height:380px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  clip-path:polygon(50% 0%,57% 35%,93% 25%,68% 50%,93% 75%,57% 65%,50% 100%,43% 65%,7% 75%,32% 50%,7% 25%,43% 35%);
+  background:rgba(255,255,255,.15);
+  animation:spin 22s linear infinite;
+}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-photo-wrap{
+  position:relative;
+  z-index:2;
+  width:82%;
+  max-width:460px;
+}
+.hero-photo-frame{
+  border:5px solid var(--bk);
+  box-shadow:10px 10px 0 var(--bk);
+  overflow:hidden;
+  transform:rotate(2.5deg);
+  transition:transform .3s;
+}
+.hero-photo-frame:hover{transform:rotate(0deg)}
+.hero-photo-frame img{
+  width:100%;
+  height:480px;
+  object-fit:cover;
+  display:block;
+}
+
+.photo-tag{
+  position:absolute;
+  bottom:-18px;
+  left:-18px;
+  background:var(--y);
+  border:3px solid var(--bk);
+  padding:12px 20px;
+  font-size:14px;
+  font-weight:900;
+  text-transform:uppercase;
+  box-shadow:var(--sh);
+  transform:rotate(-4deg);
+  z-index:3;
+  white-space:nowrap;
+}
+
+/* ── MARQUEE ── */
+.marquee-bar{
+  background:var(--bk);
+  padding:15px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  border-bottom:5px solid var(--pk);
+}
+.marquee-track{display:inline-flex;animation:march 28s linear infinite}
+@keyframes march{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-size:19px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  padding:0 20px;
+  color:var(--y);
+}
+.marquee-sep{color:var(--pk);margin:0 4px}
+
+/* ── SECTION COMMON ── */
+.section-wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+.sec-label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  color:rgba(0,0,0,.45);
+  margin-bottom:12px;
+}
+.sec-label::before{content:'';display:inline-block;width:24px;height:3px;background:currentColor}
+
+.sec-title{
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:-2px;
+}
+.accent-pk{color:var(--pk)}
+.accent-bl{color:var(--bl)}
+.accent-gn{color:var(--gn)}
+
+/* ── CATEGORIES ── */
+.categories{
+  padding:88px 0;
+  background:var(--wh);
+  border-bottom:5px solid var(--bk);
+}
+
+.cat-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:48px;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.text-link{
+  font-size:14px;
+  font-weight:900;
+  text-transform:uppercase;
+  color:var(--bk);
+  text-decoration:none;
+  letter-spacing:1px;
+  border-bottom:3px solid var(--bk);
+  padding-bottom:3px;
+  transition:color .12s,border-color .12s;
+}
+.text-link:hover{color:var(--pk);border-color:var(--pk)}
+
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.cat-card{
+  border:var(--bd);
+  background:var(--wh);
+  box-shadow:var(--sh);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  position:relative;
+}
+.cat-card:nth-child(odd){transform:rotate(-1.2deg)}
+.cat-card:nth-child(even){transform:rotate(.8deg)}
+.cat-card:hover{transform:rotate(0) translate(-4px,-4px);box-shadow:9px 9px 0 var(--bk)}
+
+.cat-img{width:100%;height:200px;object-fit:cover;display:block;border-bottom:var(--bd)}
+
+.cat-chip{
+  position:absolute;top:14px;right:14px;
+  padding:5px 12px;
+  font-size:11px;font-weight:900;
+  text-transform:uppercase;letter-spacing:1px;
+  border:2px solid var(--bk);
+}
+.chip-pk{background:var(--pk);color:var(--wh)}
+.chip-bl{background:var(--bl);color:var(--wh)}
+.chip-gn{background:var(--gn);color:var(--wh)}
+.chip-or{background:var(--or);color:var(--wh)}
+
+.cat-body{padding:18px 20px 22px}
+.cat-stripe{height:5px;margin-bottom:12px;border-radius:1px}
+.cat-name{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:4px}
+.cat-count{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#777}
+
+/* ── ZIGZAG FEATURES ── */
+.features{
+  padding:88px 0;
+  background:var(--y);
+  border-bottom:5px solid var(--bk);
+  overflow:hidden;
+}
+
+.feature-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:var(--bd);
+  box-shadow:var(--sh-lg);
+  margin-bottom:52px;
+  background:var(--wh);
+  overflow:hidden;
+}
+.feature-row:last-child{margin-bottom:0}
+
+.feat-img{
+  overflow:hidden;
+  border-right:var(--bd);
+  position:relative;
+}
+.feat-img img{
+  width:100%;height:100%;min-height:360px;
+  object-fit:cover;display:block;
+  transition:transform .5s;
+}
+.feature-row:hover .feat-img img{transform:scale(1.06)}
+
+.feat-tag{
+  position:absolute;top:18px;left:18px;
+  background:var(--pk);color:var(--wh);
+  padding:6px 14px;font-size:12px;font-weight:900;
+  text-transform:uppercase;letter-spacing:2px;
+  border:2px solid var(--bk);z-index:1;
+}
+
+.feat-body{
+  padding:48px 44px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.feat-num{
+  font-size:110px;font-weight:900;line-height:1;
+  color:var(--y);-webkit-text-stroke:3px var(--bk);
+  letter-spacing:-6px;margin-bottom:-14px;margin-left:-4px;
+}
+.feat-title{
+  font-size:clamp(28px,3.5vw,42px);font-weight:900;
+  text-transform:uppercase;line-height:1;
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.feat-desc{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:16px;color:#444;line-height:1.65;
+  margin-bottom:28px;
+}
+
+/* reversed row */
+.feature-row.rev{direction:rtl}
+.feature-row.rev>*{direction:ltr}
+.feature-row.rev .feat-img{border-right:none;border-left:var(--bd)}
+
+/* ── STATS ── */
+.stats{
+  background:var(--bl);
+  padding:56px 40px;
+  border-bottom:5px solid var(--bk);
+  border-top:5px solid var(--bk);
+}
+.stats-inner{
+  max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+}
+.stat{
+  text-align:center;
+  padding:0 20px;
+  border-right:2px solid rgba(255,255,255,.2);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-size:clamp(52px,6vw,76px);
+  font-weight:900;color:var(--y);
+  line-height:1;letter-spacing:-3px;display:block;
+}
+.stat-l{
+  font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:3px;
+  color:rgba(255,255,255,.7);margin-top:8px;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials{
+  background:var(--gn);
+  padding:88px 0;
+  border-bottom:5px solid var(--bk);
+}
+
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  margin-top:52px;
+}
+
+.testi-card{
+  background:var(--wh);
+  border:var(--bd);
+  box-shadow:var(--sh);
+  padding:28px 28px 24px;
+  position:relative;
+  transition:transform .15s;
+}
+.testi-card:hover{transform:translateY(-6px)}
+
+/* speech-bubble tail */
+.testi-card::before{
+  content:'';position:absolute;
+  bottom:-26px;left:28px;
+  border:13px solid transparent;
+  border-top:26px solid var(--bk);
+  width:0;height:0;
+}
+.testi-card::after{
+  content:'';position:absolute;
+  bottom:-19px;left:31px;
+  border:10px solid transparent;
+  border-top:20px solid var(--wh);
+  width:0;height:0;
+}
+
+.stars{color:var(--or);font-size:19px;letter-spacing:2px;margin-bottom:12px}
+.testi-text{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:15px;color:#333;line-height:1.65;
+  font-style:italic;margin-bottom:22px;
+}
+.testi-author{
+  display:flex;align-items:center;gap:12px;
+  margin-top:36px;
+}
+.testi-avatar{
+  width:46px;height:46px;border-radius:50%;
+  border:3px solid var(--bk);object-fit:cover;flex-shrink:0;
+}
+.testi-name{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.3px}
+.testi-role{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#666;margin-top:2px}
+
+/* ── AGE BANDS ── */
+.age-section{
+  background:var(--wh);
+  padding:88px 0;
+  border-bottom:5px solid var(--bk);
+}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:var(--bd);box-shadow:var(--sh-xl)}
+.age-band{
+  padding:44px 32px;
+  border-right:var(--bd);
+  text-align:center;
+  cursor:pointer;
+  transition:background .15s,transform .1s;
+  position:relative;
+  overflow:hidden;
+}
+.age-band:last-child{border-right:none}
+.age-band:hover{transform:translateY(-4px)}
+.age-band:nth-child(1){background:var(--pk)}
+.age-band:nth-child(2){background:var(--bl)}
+.age-band:nth-child(3){background:var(--gn)}
+.age-band:nth-child(4){background:var(--or)}
+.age-band:nth-child(1):hover{background:#e8105a}
+.age-band:nth-child(2):hover{background:#0044dd}
+.age-band:nth-child(3):hover{background:#00b53c}
+.age-band:nth-child(4):hover{background:#e55e00}
+
+.age-num{
+  font-size:72px;font-weight:900;color:var(--wh);
+  -webkit-text-stroke:2px rgba(0,0,0,.25);
+  line-height:1;letter-spacing:-3px;margin-bottom:4px;
+  display:block;
+}
+.age-label{
+  font-size:13px;font-weight:900;
+  text-transform:uppercase;letter-spacing:2px;
+  color:rgba(255,255,255,.8);
+}
+.age-link{
+  display:inline-block;margin-top:20px;
+  font-size:13px;font-weight:900;
+  text-transform:uppercase;letter-spacing:1px;
+  color:var(--wh);text-decoration:none;
+  border-bottom:2px solid rgba(255,255,255,.5);
+  padding-bottom:2px;
+}
+.age-link:hover{border-color:var(--wh)}
+
+/* ── CTA STRIP ── */
+.cta-section{
+  background:var(--pk);
+  padding:88px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:5px solid var(--bk);
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(0,0,0,.04) 24px,rgba(0,0,0,.04) 48px);
+  pointer-events:none;
+}
+.cta-title{
+  font-size:clamp(48px,8vw,96px);
+  font-weight:900;text-transform:uppercase;
+  color:var(--wh);-webkit-text-stroke:3px var(--bk);
+  line-height:.95;letter-spacing:-3px;
+  margin-bottom:20px;position:relative;
+}
+.cta-sub{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:20px;color:rgba(255,255,255,.9);
+  margin-bottom:44px;position:relative;
+}
+.cta-section .btn{position:relative}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bk);
+  padding:64px 40px 32px;
+  color:var(--wh);
+}
+.foot-top{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px;
+  padding-bottom:48px;
+  margin-bottom:32px;
+  border-bottom:2px solid rgba(255,255,255,.12);
+}
+.foot-brand{
+  font-size:30px;font-weight:900;
+  color:var(--y);text-transform:uppercase;
+  letter-spacing:-1px;margin-bottom:14px;
+}
+.foot-brand em{color:var(--pk);font-style:normal}
+.foot-blurb{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;color:rgba(255,255,255,.55);
+  line-height:1.65;margin-bottom:24px;
+}
+.foot-socials{display:flex;gap:8px}
+.soc-btn{
+  width:38px;height:38px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.18);
+  color:var(--wh);display:flex;
+  align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;
+  text-decoration:none;
+  transition:background .12s,border-color .12s;
+}
+.soc-btn:hover{background:var(--pk);border-color:var(--pk)}
+
+.foot-col h4{
+  font-size:11px;font-weight:900;
+  text-transform:uppercase;letter-spacing:3px;
+  color:rgba(255,255,255,.4);margin-bottom:16px;
+}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:10px}
+.foot-col ul li a{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;color:rgba(255,255,255,.65);
+  text-decoration:none;transition:color .12s;
+}
+.foot-col ul li a:hover{color:var(--y)}
+
+.foot-bottom{
+  display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.foot-copy{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:12px;color:rgba(255,255,255,.35);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px;border-right:none;border-bottom:2px solid rgba(255,255,255,.2)}
+  .stat:last-child{border-bottom:none}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:60px 28px}
+  .feature-row,.feature-row.rev{grid-template-columns:1fr;direction:ltr}
+  .feat-img{border-right:none;border-bottom:var(--bd)}
+  .feature-row.rev .feat-img{border-left:none;border-bottom:var(--bd)}
+  .testi-grid{grid-template-columns:1fr}
+  .age-grid{grid-template-columns:repeat(2,1fr)}
+  .age-band:nth-child(2){border-right:none}
+  .age-band:nth-child(3){border-top:var(--bd)}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  nav{padding:0 24px}
+  .section-wrap{padding:0 20px}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .age-grid{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="rainbow"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Han's <em>Toy</em> R Us</a>
+  <ul class="nav-links">
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Age Groups</a></li>
+    <li><a href="#">Brands</a></li>
+    <li><a href="#" class="nav-cta-btn">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-stamp">★ Summer 2026 Collection ★</div>
+    <h1>
+      <span class="h1-w">Where</span>
+      <span class="h1-p">Play</span>
+      <span class="h1-b">Lives!</span>
+    </h1>
+    <p class="hero-desc">The wildest, most colourful toy store in town. Thousands of toys, games, and adventures — hand-picked by people who never quite grew up.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-blue">Shop Now →</a>
+      <a href="#" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="star-bg"></div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="https://picsum.photos/seed/children-playing-toys/600/480" alt="Happy kids with colourful toys">
+      </div>
+      <div class="photo-tag">★ 5,000+ Toys In Store</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Building Blocks <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Action Figures <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Board Games <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Outdoor Play <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Arts &amp; Crafts <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Plush &amp; Soft Toys <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Remote Control <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Science Kits <span class="marquee-sep">★</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Building Blocks <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Action Figures <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Board Games <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Outdoor Play <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Arts &amp; Crafts <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Plush &amp; Soft Toys <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Remote Control <span class="marquee-sep">★</span></span>
+    <span class="marquee-item">Science Kits <span class="marquee-sep">★</span></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-wrap">
+    <div class="cat-header">
+      <div>
+        <div class="sec-label">Browse</div>
+        <h2 class="sec-title">Shop by <span class="accent-pk">Category</span></h2>
+      </div>
+      <a href="#" class="text-link">All Categories →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img class="cat-img" src="https://picsum.photos/seed/wooden-building-blocks/400/200" alt="Building &amp; Construction">
+        <span class="cat-chip chip-pk">Top Pick</span>
+        <div class="cat-body">
+          <div class="cat-stripe" style="background:var(--pk)"></div>
+          <div class="cat-name">Building &amp; Construction</div>
+          <div class="cat-count">342 products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img class="cat-img" src="https://picsum.photos/seed/action-hero-figures-kids/400/200" alt="Action &amp; Adventure">
+        <span class="cat-chip chip-bl">Bestseller</span>
+        <div class="cat-body">
+          <div class="cat-stripe" style="background:var(--bl)"></div>
+          <div class="cat-name">Action &amp; Adventure</div>
+          <div class="cat-count">218 products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img class="cat-img" src="https://picsum.photos/seed/arts-crafts-colorful/400/200" alt="Arts &amp; Crafts">
+        <span class="cat-chip chip-gn">Creative</span>
+        <div class="cat-body">
+          <div class="cat-stripe" style="background:var(--gn)"></div>
+          <div class="cat-name">Arts &amp; Crafts</div>
+          <div class="cat-count">186 products</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img class="cat-img" src="https://picsum.photos/seed/outdoor-playground-summer/400/200" alt="Outdoor &amp; Sports">
+        <span class="cat-chip chip-or">New In</span>
+        <div class="cat-body">
+          <div class="cat-stripe" style="background:var(--or)"></div>
+          <div class="cat-name">Outdoor &amp; Sports</div>
+          <div class="cat-count">154 products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZIGZAG FEATURES -->
+<section class="features">
+  <div class="section-wrap">
+    <div style="margin-bottom:52px">
+      <div class="sec-label">Why Han's</div>
+      <h2 class="sec-title">What Makes Us <span class="accent-bl">Different</span></h2>
+    </div>
+
+    <div class="feature-row">
+      <div class="feat-img">
+        <span class="feat-tag">★ Fan Favourite</span>
+        <img src="https://picsum.photos/seed/happy-children-playing-room/700/420" alt="Kids playing with toys">
+      </div>
+      <div class="feat-body">
+        <div class="feat-num">01</div>
+        <h3 class="feat-title">Hand-Picked<br>For Pure Joy</h3>
+        <p class="feat-desc">Every toy passes the Han's Test — does it spark imagination, invite real play, and bring that ear-to-ear grin? If not, it simply doesn't make the cut. We're fanatically picky so you don't have to be.</p>
+        <a href="#" class="btn btn-blue">Explore Collection</a>
+      </div>
+    </div>
+
+    <div class="feature-row rev">
+      <div class="feat-img">
+        <span class="feat-tag">🎁 Perfect Gifts</span>
+        <img src="https://picsum.photos/seed/birthday-gift-kids-present/700/420" alt="Birthday gifts">
+      </div>
+      <div class="feat-body">
+        <div class="feat-num">02</div>
+        <h3 class="feat-title">The Perfect<br>Gift, Every Time</h3>
+        <p class="feat-desc">Stuck on what to buy? Our in-store toy experts are on hand to match any kid to the perfect present. Just tell us the age, personality, and budget — we'll handle the rest.</p>
+        <a href="#" class="btn btn-pink">Get Gift Help</a>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feat-img">
+        <span class="feat-tag">🌈 Rainbow Selection</span>
+        <img src="https://picsum.photos/seed/toy-store-colorful-shelves-bright/700/420" alt="Colourful toy store">
+      </div>
+      <div class="feat-body">
+        <div class="feat-num">03</div>
+        <h3 class="feat-title">5,000+ Toys<br>Under One Roof</h3>
+        <p class="feat-desc">From first rattles to complex robotics kits, from plush companions to science labs — our collection spans every age, every interest, and every budget. There's something magical waiting for every child.</p>
+        <a href="#" class="btn btn-green">See Everything</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-n" data-target="5000">5K+</span>
+      <div class="stat-l">Toys in Stock</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n" data-target="20000">20K+</span>
+      <div class="stat-l">Happy Families</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n">12</span>
+      <div class="stat-l">Years of Play</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n">★ 4.9</span>
+      <div class="stat-l">Customer Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="sec-label">Reviews</div>
+        <h2 class="sec-title">Happy <span class="accent-pk">Families</span></h2>
+      </div>
+      <a href="#" class="text-link">Read All Reviews →</a>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"My daughter's face lit up the moment we walked through the door. Han's isn't just a toy store — it's a full-on adventure. We couldn't leave without a bag full of treasures!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://picsum.photos/seed/mother-portrait-smile/100/100" alt="">
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Parent of a 6-year-old</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The staff here are genuinely passionate about toys. They knew exactly what our son would love and we didn't wander around aimlessly. Best toy shopping experience we've ever had."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://picsum.photos/seed/father-portrait-friendly/100/100" alt="">
+          <div>
+            <div class="testi-name">James K.</div>
+            <div class="testi-role">Parent of a 9-year-old</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"We've been coming here for birthdays and holidays for 5 years now. The collection is always fresh, prices are fair, and the kids absolutely LOVE the store itself. Han's is our family tradition!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://picsum.photos/seed/happy-family-portrait/100/100" alt="">
+          <div>
+            <div class="testi-name">The Petersons</div>
+            <div class="testi-role">Regular customers since 2019</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGE BANDS -->
+<section class="age-section">
+  <div class="section-wrap" style="margin-bottom:44px">
+    <div class="sec-label">Find the Right Toy</div>
+    <h2 class="sec-title">Shop by <span class="accent-bl">Age</span></h2>
+  </div>
+  <div class="section-wrap">
+    <div class="age-grid">
+      <div class="age-band">
+        <span class="age-num">0–2</span>
+        <div class="age-label">Baby &amp; Toddler</div>
+        <a href="#" class="age-link">Browse →</a>
+      </div>
+      <div class="age-band">
+        <span class="age-num">3–6</span>
+        <div class="age-label">Pre-School</div>
+        <a href="#" class="age-link">Browse →</a>
+      </div>
+      <div class="age-band">
+        <span class="age-num">7–10</span>
+        <div class="age-label">School Age</div>
+        <a href="#" class="age-link">Browse →</a>
+      </div>
+      <div class="age-band">
+        <span class="age-num">11+</span>
+        <div class="age-label">Tweens &amp; Teens</div>
+        <a href="#" class="age-link">Browse →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">Ready<br>to Play?</h2>
+  <p class="cta-sub">Visit us in-store or browse the full collection online.</p>
+  <a href="#" class="btn btn-yellow btn-big">Find Our Store →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand">Han's <em>Toy</em> R Us</div>
+      <p class="foot-blurb">Bringing joy, wonder, and a little bit of glorious chaos to families since 2012. The best toy store you'll ever set foot in.</p>
+      <div class="foot-socials">
+        <a href="#" class="soc-btn" aria-label="Facebook">f</a>
+        <a href="#" class="soc-btn" aria-label="Instagram">◎</a>
+        <a href="#" class="soc-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="soc-btn" aria-label="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Age 0–3</a></li>
+        <li><a href="#">Age 4–7</a></li>
+        <li><a href="#">Age 8–12</a></li>
+        <li><a href="#">Teens</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">About Han's</a></li>
+        <li><a href="#">Store Hours</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 Han's Toy R Us. All rights reserved.</div>
+    <div class="foot-copy">Made with ♥ for kids everywhere.</div>
+  </div>
+</footer>
+
+<div class="rainbow"></div>
+
+<script>
+// Stat counter animation
+const counters = document.querySelectorAll('.stat-n');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.style.transition = 'transform .3s, opacity .3s';
+    el.style.transform = 'scale(1.12)';
+    el.style.opacity = '.7';
+    setTimeout(() => {
+      el.style.transform = 'scale(1)';
+      el.style.opacity = '1';
+    }, 260);
+    io.unobserve(el);
+  });
+}, { threshold: .6 });
+counters.forEach(c => io.observe(c));
+
+// Pop animation on category card click
+document.querySelectorAll('.cat-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.style.transition = 'transform .08s';
+    card.style.transform = 'scale(.96) rotate(0deg)';
+    setTimeout(() => { card.style.transform = ''; }, 120);
+  });
+});
+
+// Keyboard nav for age bands
+document.querySelectorAll('.age-band').forEach(band => {
+  band.setAttribute('tabindex', '0');
+  band.setAttribute('role', 'button');
+  band.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') band.querySelector('.age-link').click();
+  });
+});
+</script>
+</body>
+</html>
